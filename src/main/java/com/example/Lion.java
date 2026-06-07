@@ -3,10 +3,11 @@ package com.example;
 import java.util.List;
 
 public class Lion {
-
+private final Predator predator;
     boolean hasMane;
 
-    public Lion(String sex) throws Exception {
+    public Lion(String sex, Predator predator) throws Exception {
+        this.predator = predator;
         if ("Самец".equals(sex)) {
             hasMane = true;
         } else if ("Самка".equals(sex)) {
@@ -16,10 +17,10 @@ public class Lion {
         }
     }
 
-    Feline feline = new Feline();
 
-    public int getKittens() {
-        return feline.getKittens();
+
+    public int getKittens()  throws Exception{
+        return predator.getKittens();
     }
 
     public boolean doesHaveMane() {
@@ -27,6 +28,6 @@ public class Lion {
     }
 
     public List<String> getFood() throws Exception {
-        return feline.getFood("Хищник");
+        return predator.getFood("Хищник");
     }
 }
