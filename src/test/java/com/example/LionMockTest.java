@@ -12,47 +12,47 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 public class LionMockTest {
     @Mock
-    private Predator mockPredator;
+    private Feline mockFeline;
 
     @Test
     void testGetKittensReturnsMockValue() throws Exception {
-        when(mockPredator.getKittens()).thenReturn(7);
+        when(mockFeline.getKittens()).thenReturn(7);
 
-        Lion lion = new Lion("Самец", mockPredator);
+        Lion lion = new Lion("Самец", mockFeline);
         int kittens = lion.getKittens();
 
         assertEquals(7, kittens);
-        verify(mockPredator, times(1)).getKittens();
+        verify(mockFeline, times(1)).getKittens();
     }
 
     @Test
     void testGetFoodReturnsMockValue() throws Exception {
         List<String> expectedFood = List.of("Антилопа", "Зебра");
-        when(mockPredator.getFood("Хищник")).thenReturn(expectedFood);
+        when(mockFeline.getFood("Хищник")).thenReturn(expectedFood);
 
-        Lion lion = new Lion("Самка", mockPredator);
+        Lion lion = new Lion("Самка", mockFeline);
         List<String> food = lion.getFood();
 
         assertEquals(expectedFood, food);
-        verify(mockPredator, times(1)).getFood("Хищник");
+        verify(mockFeline, times(1)).getFood("Хищник");
     }
 
     @Test
     void testGetKittensCallsPredatorMethod() throws Exception {
-        Lion lion = new Lion("Самец", mockPredator);
+        Lion lion = new Lion("Самец", mockFeline);
 
         lion.getKittens();
 
-        verify(mockPredator, atLeastOnce()).getKittens();
+        verify(mockFeline, atLeastOnce()).getKittens();
     }
 
     @Test
     void testGetFoodCallsPredatorWithCorrectParameter() throws Exception {
-        Lion lion = new Lion("Самец", mockPredator);
+        Lion lion = new Lion("Самец", mockFeline);
 
         lion.getFood();
 
-        verify(mockPredator, times(1)).getFood("Хищник");
+        verify(mockFeline, times(1)).getFood("Хищник");
     }
 }
 

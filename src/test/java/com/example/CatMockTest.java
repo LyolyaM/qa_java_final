@@ -30,6 +30,14 @@ public class CatMockTest {
         List<String> result = cat.getFood();
 
         assertEquals(expectedFood, result);
+
+    }
+
+    @Test
+    void testGetFoodCallsEatMeat() throws Exception {
+        Cat cat = new Cat(mockFeline);
+
+        cat.getFood();
         verify(mockFeline, times(1)).eatMeat();
     }
 }

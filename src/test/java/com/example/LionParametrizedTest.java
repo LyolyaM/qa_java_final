@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LionParametrizedTest {
 
 
-    private static final Predator STUB_PREDATOR = new Predator() {
+    private static final Feline STUB_FELINE = new Feline() {
         @Override
         public List<String> eatMeat() throws Exception {
             return List.of();
@@ -30,7 +30,7 @@ public class LionParametrizedTest {
             "Самка, false"
     })
     void testDoesHaveMane(String sex, boolean expectedHasMane) throws Exception {
-        Lion lion = new Lion(sex, STUB_PREDATOR);
+        Lion lion = new Lion(sex, STUB_FELINE);
         assertEquals(expectedHasMane, lion.doesHaveMane());
     }
 }

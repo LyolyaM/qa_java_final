@@ -11,20 +11,31 @@ import static org.junit.jupiter.api.Assertions.*;
 @ExtendWith(MockitoExtension.class)
 public class LionExceptionTest {
     @Mock
-    private Predator mockPredator;
+    private Feline mockFeline;
 
     @Test
     void testInvalidSexThrowsException() {
-        assertThrows(Exception.class, () -> new Lion("Неизвестно", mockPredator));
+        Exception exception = assertThrows(Exception.class, () -> {
+            new Lion("Неизвестно", mockFeline);
+        });
+        assertEquals("Используйте допустимые значения пола животного - самец или самка", exception.getMessage()) ;
     }
 
     @Test
     void testEmptySexThrowsException() {
-        assertThrows(Exception.class, () -> new Lion("", mockPredator));
+
+        Exception exception = assertThrows(Exception.class, () -> {
+            new Lion("", mockFeline);
+        });
+        assertEquals("Используйте допустимые значения пола животного - самец или самка", exception.getMessage());
     }
 
     @Test
     void testNullSexThrowsException() {
-        assertThrows(Exception.class, () -> new Lion(null, mockPredator));
+
+        Exception exception = assertThrows(Exception.class, () -> {
+            new Lion(null, mockFeline);
+        });
+        assertEquals("Используйте допустимые значения пола животного - самец или самка", exception.getMessage());
     }
 }

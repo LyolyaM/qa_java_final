@@ -13,36 +13,36 @@ import static org.mockito.Mockito.*;
 
 public class AlexTest {
     @Mock
-    private Predator mockPredator;
+    private Feline mockFelene;
 
     @Test
     void testAlexIsMale() throws Exception {
-        Alex alex = new Alex(mockPredator);
+        Alex alex = new Alex(mockFelene);
         assertTrue(alex.doesHaveMane());
     }
 
     @Test
     void testGetFriends() throws Exception {
-        Alex alex = new Alex(mockPredator);
+        Alex alex = new Alex(mockFelene);
         List<String> expectedFriends = List.of("Марти", "Глория", "Мелман");
         assertEquals(expectedFriends, alex.getFriends());
     }
 
     @Test
     void testGetPlaceOfLiving() throws Exception {
-        Alex alex = new Alex(mockPredator);
+        Alex alex = new Alex(mockFelene);
         assertEquals("Нью-Йоркский зоопарк", alex.getPlaceOfLiving());
     }
 
     @Test
     void testGetKittensReturnsZero() throws Exception {
-        Alex alex = new Alex(mockPredator);
+        Alex alex = new Alex(mockFelene);
         assertEquals(0, alex.getKittens());
     }
 
     @Test
     void testAlexInheritsFromLion() throws Exception {
-        Alex alex = new Alex(mockPredator);
+        Alex alex = new Alex(mockFelene);
         assertTrue(alex instanceof Lion);
     }
 }
